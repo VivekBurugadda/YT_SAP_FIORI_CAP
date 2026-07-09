@@ -186,6 +186,8 @@ sap.ui.define([
                 MessageBox.error("An error occured while updating the item :"+err);
             })
         }
+
         
+
     });
 });
