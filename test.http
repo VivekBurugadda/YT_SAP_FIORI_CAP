@@ -1,0 +1,31 @@
+#Browse Books
+#
+###
+GET http://localhost:4004/odata/v4/catalog/Books
+###
+GET http://localhost:4004/odata/v4/catalog/Books(05608e3a-ae97-4a5e-849a-4e8e0ba1e7b8)
+
+### insert a new book
+POST http://localhost:4004/odata/v4/catalog/Books
+Content-Type: application/json
+
+{
+    "title": "Oliver 2",
+    "author": "Jinoy",
+    "price": 1000.12,
+    "stock": 11
+}
+
+###update a book
+PATCH http://localhost:4004/odata/v4/catalog/Books(8daa388c-38ea-4aca-88d8-931c60e4c1c3)
+Content-Type: application/json
+
+{
+    "title": "Atomic Habits",
+    "author": "Nikhil",
+    "price": 2000,
+    "stock": 8
+}
+
+###delete a book
+DELETE http://localhost:4004/odata/v4/catalog/Books(8daa388c-38ea-4aca-88d8-931c60e4c1c3)

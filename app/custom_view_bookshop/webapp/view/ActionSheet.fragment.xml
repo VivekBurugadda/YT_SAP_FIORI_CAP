@@ -1,0 +1,16 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Menu id="actionMenu">
+        <MenuItem id="_IDGenMenuItem1" 
+            text="View" 
+            icon="sap-icon://show" 
+            press=".onViewPress" />
+        <MenuItem id="_IDGenMenuItem2" 
+            text="Delete" 
+            icon="sap-icon://delete" 
+            press=".onDeletePress" />
+        <MenuItem id="_IDGenMenuItem3" 
+            text="Edit" 
+            icon="sap-icon://edit" 
+            press=".onEditPress" />
+    </Menu>
+</core:FragmentDefinition>
