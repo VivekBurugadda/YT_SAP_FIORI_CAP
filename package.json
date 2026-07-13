@@ -24,15 +24,23 @@
     "sql": {
       "native_hana_associations": false
     },
+    
+"requires": {
+    "db": {
+      "kind": "hana",
+      "schema_evolution": "auto"
+    }
+  },
+  "[development]": {
     "requires": {
       "db": {
         "kind": "sqlite",
         "credentials": {
           "url": "db/my-bookshop.sqlite"
-        },
-        "schema_evolution": "auto"
+        }
       }
     }
+  }
   },
   "private": true,
   "workspaces": [
