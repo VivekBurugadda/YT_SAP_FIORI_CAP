@@ -62,6 +62,36 @@ modules:
     - npm install
     - npm run build:cf
     supported-platforms: []
+- name: CAP_01-destination-content
+  type: com.sap.application.content
+  requires:
+  - name: CAP_01-destination-service
+    parameters:
+      content-target: true
+  - name: CAP_01-repo-host
+    parameters:
+      service-key:
+        name: CAP_01-repo-host-key
+  - name: uaa_CAP_01
+    parameters:
+      service-key:
+        name: uaa_CAP_01-key
+  parameters:
+    content:
+      instance:
+        destinations:
+        - Name: ZCAP01_Approuter_CAP_01_repo_host
+          ServiceInstanceName: CAP_01-html5-service
+          ServiceKeyName: CAP_01-repo-host-key
+          sap.cloud.service: ZCAP01_Approuter
+        - Authentication: OAuth2UserTokenExchange
+          Name: ZCAP01_Approuter_uaa_CAP_01
+          ServiceInstanceName: CAP_01-xsuaa-service
+          ServiceKeyName: uaa_CAP_01-key
+          sap.cloud.service: ZCAP01_Approuter
+        existing_destinations_policy: ignore
+  build-parameters:
+    no-source: true
 resources:
 - name: CAP_01-db
   type: com.sap.xs.hdi-container
@@ -78,20 +108,18 @@ resources:
   type: org.cloudfoundry.managed-service
   parameters:
     config:
-      HTML5Runtime_enabled: false
-      init_data:
-        instance:
-          destinations:
-          - Authentication: NoAuthentication
-            Name: ui5
-            ProxyType: Internet
-            Type: HTTP
-            URL: https://ui5.sap.com
-          existing_destinations_policy: update
+      HTML5Runtime_enabled: true
       version: 1.0.0
     service: destination
     service-name: CAP_01-destination-service
     service-plan: lite
+- name: uaa_CAP_01
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json
+    service: xsuaa
+    service-name: CAP_01-xsuaa-service
+    service-plan: application
 parameters:
   deploy_mode: html5-repo
   enable-parallel-deployments: true
