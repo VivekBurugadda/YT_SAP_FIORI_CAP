@@ -12,7 +12,7 @@ modules:
   - name: srv-api
     properties:
       srv-url: ${default-url}
-  parameters:
+  parameters: 
     buildpack: nodejs_buildpack
     instances: 1
   build-parameters:
@@ -109,6 +109,23 @@ resources:
   parameters:
     config:
       HTML5Runtime_enabled: true
+      init_data:
+        instance:
+          destinations:
+          - Authentication: NoAuthentication
+            Name: ui5
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://ui5.sap.com
+          - Authentication: NoAuthentication
+            HTML5.DynamicDestination: true
+            HTML5.ForwardAuthToken: true
+            HTML5.Timeout: 9000000
+            Name: CAP_01-srv-api
+            ProxyType: Internet
+            Type: HTTP
+            URL: ~{srv-api/srv-url}
+          existing_destinations_policy: update
       version: 1.0.0
     service: destination
     service-name: CAP_01-destination-service
