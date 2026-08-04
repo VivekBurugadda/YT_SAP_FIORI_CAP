@@ -47,6 +47,7 @@
     "app/*"
   ],
   "sapux": [
-    "app/bookshop"
+    "app/bookshop",
+    "app/custom_view_bookshop"
   ]
 }
