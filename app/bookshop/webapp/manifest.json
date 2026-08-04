@@ -134,6 +134,10 @@
       }
     }
   },
+  "sap.cloud": {
+    "public": true,
+    "service": "ZCAP01_Approuter"
+  },
   "sap.fiori": {
     "registrationIds": [],
     "archeType": "transactional"
