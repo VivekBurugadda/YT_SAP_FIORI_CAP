@@ -8,6 +8,8 @@ modules:
   path: gen/srv
   requires:
   - name: CAP_01-db
+  - name: uaa_CAP_01                 # ADDED
+  - name: CAP_01-destination-service # ADDED
   provides:
   - name: srv-api
     properties:
@@ -17,6 +19,7 @@ modules:
     instances: 1
   build-parameters:
     builder: npm-ci
+
 - name: CAP_01-db-deployer
   type: hdb
   path: gen/db
@@ -24,6 +27,7 @@ modules:
   - name: CAP_01-db
   parameters:
     buildpack: nodejs_buildpack
+
 - name: CAP_01-app-content
   type: com.sap.application.content
   path: .
@@ -42,6 +46,7 @@ modules:
       - customviewbookshop.zip
       name: customviewbookshop
       target-path: resources/
+
 - name: bookshop
   type: html5
   path: app/bookshop
@@ -52,6 +57,7 @@ modules:
     - npm install
     - npm run build:cf
     supported-platforms: []
+
 - name: customviewbookshop
   type: html5
   path: app/custom_view_bookshop
@@ -62,6 +68,7 @@ modules:
     - npm install
     - npm run build:cf
     supported-platforms: []
+
 - name: CAP_01-destination-content
   type: com.sap.application.content
   requires:
@@ -92,18 +99,21 @@ modules:
         existing_destinations_policy: ignore
   build-parameters:
     no-source: true
+
 resources:
 - name: CAP_01-db
   type: com.sap.xs.hdi-container
   parameters:
     service: hana
     service-plan: hdi-shared
+
 - name: CAP_01-repo-host
   type: org.cloudfoundry.managed-service
   parameters:
     service: html5-apps-repo
     service-name: CAP_01-html5-service
     service-plan: app-host
+
 - name: CAP_01-destination-service
   type: org.cloudfoundry.managed-service
   parameters:
@@ -130,9 +140,15 @@ resources:
     service: destination
     service-name: CAP_01-destination-service
     service-plan: lite
+  requires:       # ADDED
+  - name: srv-api # ADDED
+
 - name: uaa_CAP_01
   type: org.cloudfoundry.managed-service
   parameters:
+    config:                             # ADDED
+      tenant-mode: dedicated            # ADDED
+      xsappname: CAP_01-${org}-${space} # ADDED
     path: ./xs-security.json
     service: xsuaa
     service-name: CAP_01-xsuaa-service

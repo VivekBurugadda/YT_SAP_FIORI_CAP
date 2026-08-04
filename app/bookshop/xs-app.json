@@ -6,7 +6,8 @@
       "source": "^/odata/v4/(.*)$",
       "target": "/odata/v4/$1",
       "destination": "CAP_01-srv-api",
-      "authenticationType": "xsuaa"
+      "authenticationType": "xsuaa",
+       "csrfProtection": false
     },
     {
       "source": "^/resources/(.*)$",
