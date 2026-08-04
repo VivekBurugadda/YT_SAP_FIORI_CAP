@@ -1,5 +1,5 @@
 {
-  "xsappname": "cap_01",
+  "xsappname": "CAP_01-${org}-${space}",
   "tenant-mode": "dedicated",
   "description": "Security profile of called application",
   "scopes": [
